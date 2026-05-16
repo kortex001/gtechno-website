@@ -22,8 +22,12 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Save to database
-    await db.insert(contactQueries).values({ name, phone, query });
+    // Save to database (skip if DATABASE_URL not set)
+    if (db) {
+      await db.insert(contactQueries).values({ name, phone, query });
+    } else {
+      console.log("Database not configured - query not saved:", { name, phone, query });
+    }
 
     // Attempt to send email (only if SMTP creds are set)
     const smtpUser = process.env.SMTP_USER;

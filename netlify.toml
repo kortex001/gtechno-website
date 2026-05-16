@@ -7,7 +7,7 @@
 
 [functions]
   node_bundler = "esbuild"
-  included_files = ["src/db/**"]
+  external_node_modules = ["pg", "pg-native"]
 
 # Environment variables (set these in Netlify UI)
 # DATABASE_URL - Your PostgreSQL connection string
