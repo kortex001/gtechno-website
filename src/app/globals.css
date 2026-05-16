@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-brand-50: #fff7ed;
+  --color-brand-100: #ffedd5;
+  --color-brand-200: #fed7aa;
+  --color-brand-300: #fdba74;
+  --color-brand-400: #fb923c;
+  --color-brand-500: #f97316;
+  --color-brand-600: #ea580c;
+  --color-brand-700: #c2410c;
+  --color-brand-800: #9a3412;
+  --color-brand-900: #7c2d12;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* ── Noise grain ─────────────────────────────────── */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ── Keyframes ───────────────────────────────────── */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popup-in {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out both;
+}
+
+.animate-popup-in {
+  animation: popup-in 0.25s ease-out both;
+}
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-600 { animation-delay: 0.6s; }
+.delay-700 { animation-delay: 0.7s; }
+.delay-800 { animation-delay: 0.8s; }
+
+/* ── Tabular nums ────────────────────────────────── */
+.timer-digit {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* ═══════════════════════════════════════════════════
+   3-D FLIP CLOCK
+   ═══════════════════════════════════════════════════ */
+
+.flip-card {
+  perspective: 600px;
+  position: relative;
+}
+
+/* ── Static halves (always visible behind flaps) ── */
+.flip-card .top-half,
+.flip-card .bottom-half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.flip-card .top-half {
+  top: 0;
+  height: 50%;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(180deg, #1a1a1a 0%, #151515 100%);
+}
+
+.flip-card .bottom-half {
+  bottom: 0;
+  height: 50%;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(180deg, #131313 0%, #0f0f0f 100%);
+}
+
+@media (min-width: 640px) {
+  .flip-card .top-half { border-radius: 10px 10px 0 0; }
+  .flip-card .bottom-half { border-radius: 0 0 10px 10px; }
+}
+
+/* Digit inside each half — positioned via line-height trick */
+.flip-card .top-half .digit {
+  position: absolute;
+  width: 100%;
+  top: 0;
+  left: 0;
+  height: 200%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flip-card .bottom-half .digit {
+  position: absolute;
+  width: 100%;
+  bottom: 0;
+  left: 0;
+  height: 200%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Animated flaps ──────────────────────────────── */
+.flip-card .flap-top,
+.flip-card .flap-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  z-index: 3;
+  backface-visibility: hidden;
+}
+
+/* Top flap — shows OLD digit, folds DOWN */
+.flip-card .flap-top {
+  top: 0;
+  height: 50%;
+  transform-origin: bottom center;
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(180deg, #1a1a1a 0%, #151515 100%);
+  animation: flapDown 0.35s cubic-bezier(0.37, 0, 0.63, 1) forwards;
+}
+
+@media (min-width: 640px) {
+  .flip-card .flap-top { border-radius: 10px 10px 0 0; }
+}
+
+.flip-card .flap-top .digit {
+  position: absolute;
+  width: 100%;
+  top: 0;
+  left: 0;
+  height: 200%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Bottom flap — shows NEW digit, unfolds DOWN */
+.flip-card .flap-bottom {
+  bottom: 0;
+  height: 50%;
+  transform-origin: top center;
+  border-radius: 0 0 8px 8px;
+  background: linear-gradient(180deg, #131313 0%, #0f0f0f 100%);
+  transform: rotateX(90deg);
+  animation: flapUp 0.35s 0.3s cubic-bezier(0.37, 0, 0.63, 1) forwards;
+}
+
+@media (min-width: 640px) {
+  .flip-card .flap-bottom { border-radius: 0 0 10px 10px; }
+}
+
+.flip-card .flap-bottom .digit {
+  position: absolute;
+  width: 100%;
+  bottom: 0;
+  left: 0;
+  height: 200%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes flapDown {
+  0%   { transform: rotateX(0deg); }
+  100% { transform: rotateX(-90deg); }
+}
+
+@keyframes flapUp {
+  0%   { transform: rotateX(90deg); }
+  100% { transform: rotateX(0deg); }
+}
+
+/* Shadow on flaps */
+.flip-card .flap-top::after,
+.flip-card .flap-bottom::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.flip-card .flap-top::after {
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,0.4));
+  animation: fadeIn 0.35s ease forwards;
+}
+
+.flip-card .flap-bottom::after {
+  background: linear-gradient(180deg, rgba(0,0,0,0.4), transparent);
+  animation: fadeOut 0.35s 0.3s ease forwards;
+  opacity: 1;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
